@@ -1,0 +1,18 @@
+# Local credentials and personal configuration
+.env
+.env.*
+*.key
+auth.json
+config.toml
+.codex/
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local dependencies and build output
+node_modules/
+dist/
+build/

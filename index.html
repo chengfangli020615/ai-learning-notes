@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI 时代的知识获取与管理课程笔记：从 AI 调研、来源核验到 DeepSeek 接入 Codex 与 GitHub 仓库发布。">
+  <meta name="theme-color" content="#07131f">
+  <title>从会提问到会创造｜AI 实践课笔记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="返回页面顶部">
+      <span class="brand-mark">AI</span>
+      <span>知识获取与管理</span>
+    </a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="#map">学习地图</a>
+      <a href="#research">AI 调研</a>
+      <a href="#codex">DeepSeek × Codex</a>
+      <a href="#github">GitHub</a>
+      <a href="#checklist">交付清单</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="printButton" type="button" aria-label="打印这份笔记" title="打印">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>
+        </svg>
+      </button>
+      <button class="icon-button" id="themeButton" type="button" aria-label="切换明暗主题" title="切换主题">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> AI 实践课 · 两阶段学习复盘</p>
+        <h1>不只让 AI <span class="gradient-text">给答案</span><br>更让结果<strong>可检索、<br>可验证、可沉淀</strong></h1>
+        <p class="hero-lede">
+          从一次完整的 Deep Research，到把 DeepSeek 接入 Codex，再用 GitHub 把作品发布给同学。
+          这份笔记把课堂操作、判断标准与避坑提醒放在了一条清晰的学习路径里。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#map">开始阅读 <span>↓</span></a>
+          <a class="button button-ghost" href="#checklist">查看交付清单</a>
+        </div>
+        <dl class="hero-stats" aria-label="课程要点概览">
+          <div><dt>2</dt><dd>周主题</dd></div>
+          <div><dt>8</dt><dd>调研维度</dd></div>
+          <div><dt>3</dt><dd>核心工具</dd></div>
+          <div><dt>1</dt><dd>完整闭环</dd></div>
+        </dl>
+      </div>
+
+      <aside class="hero-visual" aria-label="学习闭环示意">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="signal-card signal-card-top">
+          <span>STEP 01</span>
+          <strong>问清楚</strong>
+          <small>身份 + 交付物 + 约束</small>
+        </div>
+        <div class="core-card">
+          <div class="core-pulse"></div>
+          <p>学习主线</p>
+          <strong>问题 → 证据<br>工具 → 作品</strong>
+          <span>让每一次 AI 使用都留下可复用的资产</span>
+        </div>
+        <div class="signal-card signal-card-bottom">
+          <span>STEP 04</span>
+          <strong>发布它</strong>
+          <small>GitHub 仓库 + Pages</small>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section shell" id="map">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">00 / 学习地图</p>
+          <h2>这门课真正训练的四种能力</h2>
+        </div>
+        <p>AI 工具会更新，但“提出需求、核验结果、管理知识、交付作品”的方法可以迁移到新工具。</p>
+      </div>
+
+      <div class="capability-grid">
+        <article class="capability-card">
+          <span class="card-number">01</span>
+          <div class="capability-icon">↗</div>
+          <h3>会提问</h3>
+          <p>把“帮我查一下”改写成角色、目标、交付物、范围和质量要求都明确的任务。</p>
+          <a href="#research">学习调研 Prompt <span>→</span></a>
+        </article>
+        <article class="capability-card">
+          <span class="card-number">02</span>
+          <div class="capability-icon">◎</div>
+          <h3>会核验</h3>
+          <p>不把“回答流畅”当作“内容可靠”，主动抽查来源、日期、原文与结论是否一致。</p>
+          <a href="#audit">查看引用抽查法 <span>→</span></a>
+        </article>
+        <article class="capability-card">
+          <span class="card-number">03</span>
+          <div class="capability-icon">{ }</div>
+          <h3>会搭建</h3>
+          <p>理解模型、API、客户端之间的关系，用配置文件把合适的模型接入工作台。</p>
+          <a href="#codex">了解接入原理 <span>→</span></a>
+        </article>
+        <article class="capability-card">
+          <span class="card-number">04</span>
+          <div class="capability-icon">◇</div>
+          <h3>会沉淀</h3>
+          <p>把报告与经验整理进 Obsidian，用 Git 保留版本，并通过网页分享给他人。</p>
+          <a href="#publish">完成发布 <span>→</span></a>
+        </article>
+      </div>
+
+      <div class="learning-loop" aria-label="课程学习闭环">
+        <div class="loop-label">LEARNING LOOP</div>
+        <ol>
+          <li><span>01</span>课堂学习</li>
+          <li><span>02</span>完成作品</li>
+          <li><span>03</span>线上提交</li>
+          <li><span>04</span>同伴互评</li>
+          <li><span>05</span>观察改进</li>
+          <li><span>06</span>情境考试</li>
+        </ol>
+      </div>
+
+      <div class="tool-stack">
+        <div class="tool-stack-heading">
+          <div>
+            <p class="mini-label">CHOOSE BY JOB</p>
+            <h3>工具各有分工，不由一个工具包办</h3>
+          </div>
+          <p>先按任务选择合适能力，再把结果统一沉淀到自己的知识库。</p>
+        </div>
+        <div class="tool-cards">
+          <article><span>CHATGPT</span><strong>综合对话与写作</strong><p>适合 Deep Research 综述式调研。</p></article>
+          <article><span>GEMINI</span><strong>长上下文与多模态</strong><p>可处理较长材料与多种内容形式。</p></article>
+          <article><span>KIMI</span><strong>中文与长文本</strong><p>适合中文资料阅读、整理与追问。</p></article>
+          <article><span>CODEX</span><strong>搭建小程序 / Agent</strong><p>用自然语言把想法推进成可运行作品。</p></article>
+          <article><span>OBSIDIAN</span><strong>个人知识库</strong><p>沉淀资料，并结合 RAG 让 AI 调用个人内容。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-lined shell" id="research">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">01 / 上上周 · AI 调研</p>
+          <h2>用 25 分钟完成一次有证据的调研</h2>
+        </div>
+        <p>重点不是让 AI 写得更长，而是让一份报告覆盖完整、来源可查、难题可以被继续追问。</p>
+      </div>
+
+      <div class="research-layout">
+        <div class="timeline-panel">
+          <p class="mini-label">25 MINUTES</p>
+          <div class="timeline">
+            <article>
+              <div class="time">00–05</div>
+              <div>
+                <h3>定题与设边界</h3>
+                <p>选一个感兴趣但不熟悉的主题，说明受众、用途、语言难度与时间范围。</p>
+              </div>
+            </article>
+            <article>
+              <div class="time">05–08</div>
+              <div>
+                <h3>写出完整 Prompt</h3>
+                <p>至少包含“我是谁 + 要什么交付物 + 八个维度 + 来源与质量要求”。</p>
+              </div>
+            </article>
+            <article>
+              <div class="time">08–20</div>
+              <div>
+                <h3>启动 Deep Research</h3>
+                <p>观察检索过程，记录来源数量与类型：政府、论文、机构、企业、媒体各占多少。</p>
+              </div>
+            </article>
+            <article>
+              <div class="time">20–25</div>
+              <div>
+                <h3>抽查与整理</h3>
+                <p>至少检查 2 条引用，再按缺失维度追问，最后把报告存入 Obsidian。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="prompt-panel">
+          <div class="panel-topline">
+            <div>
+              <p class="mini-label">COPY-READY PROMPT</p>
+              <h3>一份可直接改用的调研 Prompt</h3>
+            </div>
+            <button class="copy-button" type="button" data-copy-target="researchPrompt">复制</button>
+          </div>
+          <pre class="prompt-text" id="researchPrompt"><code>我是一名环境领域的研究生，正在为课程作业调研【主题】。请开展一次 Deep Research，输出一份约 2000 字的中文调研报告，供没有该主题背景的研究生阅读。
+
+请覆盖以下八个维度：
+1. 背景、核心问题与现实需求；
+2. 关键概念与基本原理；
+3. 主流技术路线及差异；
+4. 典型应用场景；
+5. 代表机构与企业；
+6. 关键数据、政策与产业现状；
+7. 风险、限制与争议；
+8. 未来趋势与行动建议。
+
+要求：
+• 优先引用政府、国际组织、同行评议论文和权威机构的一手资料；
+• 关键结论给出来源，不使用无法核验的引用；
+• 区分事实、推断和观点；
+• 文末附来源清单，标明标题、机构、发布日期与链接；
+• 若某个维度资料不足，请明确说明，不要编造。</code></pre>
+          <p class="prompt-tip"><span>可替换</span> 八个维度也可按老师指定结构调整；如果 Deep Research 入口不可用，再改用 API 或普通联网检索方案。</p>
+        </div>
+      </div>
+
+      <div class="dimension-heading">
+        <h3>推荐的八维检查框架</h3>
+        <p>用来判断报告是否“讲全了”，也可以根据主题替换其中一项。</p>
+      </div>
+      <div class="dimension-grid">
+        <div><span>01</span><strong>背景问题</strong><small>为什么值得研究？</small></div>
+        <div><span>02</span><strong>核心概念</strong><small>定义与基本机制</small></div>
+        <div><span>03</span><strong>技术路线</strong><small>各方法如何比较</small></div>
+        <div><span>04</span><strong>应用场景</strong><small>在哪里真正使用</small></div>
+        <div><span>05</span><strong>机构企业</strong><small>谁在做、做到哪</small></div>
+        <div><span>06</span><strong>数据政策</strong><small>数字与规则依据</small></div>
+        <div><span>07</span><strong>风险争议</strong><small>限制和反方证据</small></div>
+        <div><span>08</span><strong>趋势建议</strong><small>下一步值得做什么</small></div>
+      </div>
+
+      <div class="audit-panel" id="audit">
+        <div class="audit-copy">
+          <p class="mini-label">SOURCE AUDIT</p>
+          <h3>抽查 2～3 条引用，不只看“能不能打开”</h3>
+          <p>一条可信引用需要同时通过四道检查。抽查时截下关键页面或记录存档，避免后续来源失效。</p>
+          <div class="source-mix">
+            <span>一手来源优先</span>
+            <div class="source-dots" aria-label="来源类型示意图">
+              <i style="--w: 34%"></i><i style="--w: 24%"></i><i style="--w: 18%"></i><i style="--w: 14%"></i><i style="--w: 8%"></i>
+            </div>
+            <small>政府 / 论文 / 机构 / 企业 / 媒体</small>
+          </div>
+        </div>
+        <ol class="audit-steps">
+          <li>
+            <span>1</span>
+            <div><strong>来源真实</strong><p>链接能打开，标题、作者、机构与 AI 描述一致。</p></div>
+          </li>
+          <li>
+            <span>2</span>
+            <div><strong>来源权威</strong><p>判断它是原始材料、二手解读，还是自媒体转述。</p></div>
+          </li>
+          <li>
+            <span>3</span>
+            <div><strong>内容支持</strong><p>原文确实支持报告中的数字和判断，不是断章取义。</p></div>
+          </li>
+          <li>
+            <span>4</span>
+            <div><strong>时间有效</strong><p>核对发布日期与版本，尤其关注政策、价格和产品能力。</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="ask-again">
+        <div>
+          <p class="mini-label">WHEN STUCK</p>
+          <h3>遇到问题，继续把任务说清楚</h3>
+        </div>
+        <div class="ask-grid">
+          <p><span>维度空白</span>“请补充代表企业及它们的核心产品，并给出可核验来源。”</p>
+          <p><span>引用失效</span>“这条链接无法访问，请更换为可打开的一手来源并重新核对主张。”</p>
+          <p><span>内容太深</span>“请改写成环境专业研究生能读懂的语言，保留术语，但先解释术语。”</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="codex">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">02 / 上周 · 工具搭建</p>
+          <h2>DeepSeek 接入 Codex：先理解，再配置</h2>
+        </div>
+        <p>三个角色连接起来，模型才能在你的电脑上工作。配置出错时，也按这三层逐一排查。</p>
+      </div>
+
+      <div class="architecture" aria-label="Codex、API 与 DeepSeek 的关系">
+        <article>
+          <div class="arch-icon">▣</div>
+          <small>工作台</small>
+          <h3>Codex</h3>
+          <p>读取项目文件、调用工具、执行任务</p>
+        </article>
+        <div class="arch-link"><span>请求</span><i></i><b>Responses API</b><i></i><span>结果</span></div>
+        <article>
+          <div class="arch-icon">⇄</div>
+          <small>连接通道</small>
+          <h3>DeepSeek API</h3>
+          <p>验证身份，接收请求并返回模型结果</p>
+        </article>
+        <div class="arch-link"><span>推理</span><i></i><b>模型能力</b><i></i><span>生成</span></div>
+        <article class="arch-highlight">
+          <div class="arch-icon">✦</div>
+          <small>模型大脑</small>
+          <h3>DeepSeek 模型</h3>
+          <p>理解任务、推理、写代码与组织答案</p>
+        </article>
+      </div>
+
+      <div class="codex-callout">
+        <span>关键认识</span>
+        <p>Codex 的 CLI、桌面端和 VS Code 插件共用同一份 <code>~/.codex/config.toml</code>。配置一次，三个客户端都能读取；切换登录方式后，历史会话可能分组显示。</p>
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-steps">
+          <div class="setup-step">
+            <span class="step-dot">1</span>
+            <div>
+              <h3>准备三样东西</h3>
+              <p>已安装并启动过一次 Codex；在 DeepSeek Platform 创建 API Key；确认账户调用额度与计费方式。</p>
+            </div>
+          </div>
+          <div class="setup-step">
+            <span class="step-dot">2</span>
+            <div>
+              <h3>选择官方配置方式</h3>
+              <p>初学者优先使用 DeepSeek 官方一键脚本；它会把原配置备份到 <code>~/.codex/backup-deepseek/</code>，并生成模型目录与提供方配置。</p>
+            </div>
+          </div>
+          <div class="setup-step">
+            <span class="step-dot">3</span>
+            <div>
+              <h3>重启并确认模型</h3>
+              <p>重启 Codex 客户端。桌面端在模型选择器里选择自定义模型或对应模型名，再发一个简单问题验证连通。</p>
+            </div>
+          </div>
+          <div class="setup-step">
+            <span class="step-dot">4</span>
+            <div>
+              <h3>做一次安全收尾</h3>
+              <p>不要把 API Key、<code>config.toml</code> 或备份目录发给同学，也不要提交到 GitHub。泄露后立即在平台撤销并新建 Key。</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="terminal-card">
+          <div class="terminal-head">
+            <div class="terminal-dots"><i></i><i></i><i></i></div>
+            <span>Windows PowerShell</span>
+            <button class="terminal-copy" type="button" data-copy-target="setupCommand">复制</button>
+          </div>
+          <div class="terminal-body">
+            <p><span class="terminal-comment"># 仅在信任官方文档时运行</span></p>
+            <code id="setupCommand">irm https://cdn.deepseek.com/api-docs/codex-deepseek-setup-en.ps1 | iex</code>
+            <p class="terminal-note">脚本会请求你输入以 <b>sk-</b> 开头的 API Key，并提供模型选择菜单。</p>
+          </div>
+        </aside>
+      </div>
+
+      <details class="manual-config">
+        <summary>
+          <div>
+            <span>MANUAL MODE</span>
+            <strong>查看手动配置的核心写法</strong>
+          </div>
+          <i>+</i>
+        </summary>
+        <div class="details-body">
+          <p>手动配置前，先从 DeepSeek 官方“接入 Codex”页面取得完整 <code>models.json</code>，保存为 <code>~/.codex/models.json</code>，再编辑 <code>~/.codex/config.toml</code>。以下片段用于理解字段关系，请勿把示例 Key 原样使用。</p>
+          <div class="config-block">
+            <button class="copy-button" type="button" data-copy-target="configCode">复制片段</button>
+            <pre id="configCode"><code>model = "deepseek-flash"
+model_provider = "deepseek"
+preferred_auth_method = "apikey"
+forced_login_method = "api"
+model_reasoning_effort = "high"
+model_catalog_json = "~/.codex/models.json"
+
+[model_providers.deepseek]
+name = "deepseek"
+base_url = "https://api.deepseek.com/"
+wire_api = "responses"
+experimental_bearer_token = "&lt;你的 DeepSeek API Key&gt;"
+supports_standalone_web_search = true</code></pre>
+          </div>
+          <div class="config-warning">
+            <strong>为什么不直接把网页里的代码复制完就用？</strong>
+            <p>Codex 还需要模型目录文件来识别模型能力。只改一处配置、却不创建 <code>models.json</code>，常会表现为模型缺失或工具调用异常。</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="troubleshoot">
+        <div class="troubleshoot-head">
+          <p class="mini-label">DEBUG BY LAYER</p>
+          <h3>连不上时，不问“AI 是不是坏了”</h3>
+          <p>从工作台、身份、协议、模型四层逐项排查，比反复重装更快。</p>
+        </div>
+        <div class="trouble-grid">
+          <article><span>401 / 认证失败</span><p>检查 API Key 是否完整、是否已失效，以及账户能否调用所选模型。</p></article>
+          <article><span>找不到模型</span><p>检查 <code>model</code> 名称和 <code>model_catalog_json</code>，确认模型目录文件存在。</p></article>
+          <article><span>404 / 协议错误</span><p>检查 <code>base_url</code> 与 <code>wire_api = "responses"</code> 是否匹配。</p></article>
+          <article><span>历史会话消失</span><p>会话被按登录方式分组；恢复原配置并重启客户端后会被显示。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-lined shell" id="github">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">03 / 上周 · 作品发布</p>
+          <h2>用 GitHub 仓库保存作品，再发布成网页</h2>
+        </div>
+        <p>仓库是带版本记录的项目文件夹；GitHub Pages 则能把静态网页变成同学可以访问的网址。</p>
+      </div>
+
+      <div class="github-intro">
+        <div class="github-definition">
+          <p class="mini-label">WHAT IS GITHUB?</p>
+          <h3>GitHub 是托管代码和协作项目的云端平台</h3>
+          <p>
+            GitHub 建立在 Git 之上，可以保存项目文件、记录每次修改，并允许多人围绕同一个项目协作。
+            在 GitHub 中创建的项目空间叫作<strong>仓库（Repository）</strong>，相当于一个带历史记录的云端项目文件夹。
+          </p>
+          <div class="git-vs-github">
+            <div>
+              <span>GIT</span>
+              <strong>版本管理工具</strong>
+              <p>在本地记录文件变化，让你知道改了什么，也能回到之前的版本。</p>
+            </div>
+            <i>＋</i>
+            <div>
+              <span>GITHUB</span>
+              <strong>云端托管与协作平台</strong>
+              <p>把 Git 仓库放到网上，用于备份、分享、协作和发布作品。</p>
+            </div>
+          </div>
+        </div>
+        <div class="github-uses">
+          <p class="mini-label">WHY USE IT?</p>
+          <article>
+            <span>01</span>
+            <div><strong>保留修改历史</strong><p>每次提交都会留下记录，改错后可以查看或回到之前的版本。</p></div>
+          </article>
+          <article>
+            <span>02</span>
+            <div><strong>云端备份与同步</strong><p>项目保存在 GitHub，换电脑后仍可获取，也方便同学查看。</p></div>
+          </article>
+          <article>
+            <span>03</span>
+            <div><strong>协作与反馈</strong><p>通过 Issue、讨论和 Pull Request 提出问题、修改内容或共同完成任务。</p></div>
+          </article>
+          <article>
+            <span>04</span>
+            <div><strong>发布网页作品</strong><p>使用 GitHub Pages 将静态网页发布为网址，直接分享给老师和同学。</p></div>
+          </article>
+          <article>
+            <span>05</span>
+            <div><strong>积累个人作品集</strong><p>持续整理课程作品、小工具和研究资料，形成可展示的学习成果。</p></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="mental-model">
+        <div><span>本地文件</span><strong>index.html<br>styles.css</strong></div>
+        <i>提交 →</i>
+        <div><span>GitHub 仓库</span><strong>代码 + 修改历史<br>项目说明</strong></div>
+        <i>发布 →</i>
+        <div class="mental-model-live"><span>GitHub Pages</span><strong>公开网址<br>发给同学</strong></div>
+      </div>
+
+      <div class="publish-path" id="publish">
+        <article>
+          <div class="publish-step">01</div>
+          <div class="publish-icon">＋</div>
+          <h3>创建仓库</h3>
+          <p>登录 GitHub，点击 <strong>New repository</strong>，起一个清楚的英文名，选择 Public，并勾选 Add a README。</p>
+          <span class="path-note">为什么公开？只有公开仓库的 Pages 才方便直接分享。</span>
+        </article>
+        <article>
+          <div class="publish-step">02</div>
+          <div class="publish-icon">↑</div>
+          <h3>上传网页文件</h3>
+          <p>把 <code>index.html</code>、<code>styles.css</code> 和 <code>script.js</code> 放在仓库根目录，确认首页文件名是 <code>index.html</code>。</p>
+          <span class="path-note">初学者可直接在网页端 Add file → Upload files。</span>
+        </article>
+        <article>
+          <div class="publish-step">03</div>
+          <div class="publish-icon">⚙</div>
+          <h3>开启 Pages</h3>
+          <p>进入 Settings → Pages，将 Source 设为 Deploy from a branch，选择 <code>main</code> 分支和 <code>/ (root)</code>，然后 Save。</p>
+          <span class="path-note">首次发布通常需要等待一小段时间。</span>
+        </article>
+        <article>
+          <div class="publish-step">04</div>
+          <div class="publish-icon">↗</div>
+          <h3>访问与分享</h3>
+          <p>在 Pages 设置页找到网站地址，用无痕窗口再打开一次，确认图片、样式和链接都能正常加载。</p>
+          <span class="path-note">网址通常形如 username.github.io/repository-name。</span>
+        </article>
+      </div>
+
+      <div class="github-details">
+        <details>
+          <summary><span>命令行创建与推送</span><i>＋</i></summary>
+          <div class="details-body">
+            <p>已经在 GitHub 建好空仓库后，在项目目录中依次执行。把最后的地址替换成自己的仓库地址。</p>
+            <div class="config-block">
+              <button class="copy-button" type="button" data-copy-target="gitCode">复制命令</button>
+              <pre id="gitCode"><code>git init
+git add .
+git commit -m "Add AI class notes website"
+git branch -M main
+git remote add origin https://github.com/你的用户名/仓库名.git
+git push -u origin main</code></pre>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><span>发布前隐私与安全检查</span><i>＋</i></summary>
+          <div class="details-body">
+            <ul class="safety-list">
+              <li><strong>不要上传 API Key：</strong>DeepSeek Key、OpenAI Key 和任何令牌都不应出现在代码、截图或提交历史中。</li>
+              <li><strong>不要上传 Codex 配置：</strong><code>~/.codex/config.toml</code>、<code>auth.json</code> 和备份目录都只应留在本机。</li>
+              <li><strong>检查个人信息：</strong>公开前检查姓名、学号、联系方式、本地路径和未公开研究数据。</li>
+              <li><strong>确认页面效果：</strong>退出登录或使用无痕窗口访问，避免“只有自己电脑能打开”的误判。</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section shell" id="checklist">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">04 / 作品交付</p>
+          <h2>把一次课堂练习变成可提交的作品</h2>
+        </div>
+        <p>下面 8 项都完成后，才真正走完“调研 → 核验 → 整理 → 发布”的闭环。勾选状态会保存在当前浏览器。</p>
+      </div>
+
+      <div class="delivery-layout">
+        <div class="delivery-checklist" id="deliveryChecklist">
+          <label><input type="checkbox" data-check="delivery-1"><span class="check-box"></span><span><strong>选定一个明确主题</strong><small>不是“AI 与环境”，而是可回答的具体问题。</small></span></label>
+          <label><input type="checkbox" data-check="delivery-2"><span class="check-box"></span><span><strong>写清身份、交付物和八个维度</strong><small>Prompt 能直接交给另一个同学复用。</small></span></label>
+          <label><input type="checkbox" data-check="delivery-3"><span class="check-box"></span><span><strong>记录来源数量与类型</strong><small>说明政府、论文、机构、企业等来源分布。</small></span></label>
+          <label><input type="checkbox" data-check="delivery-4"><span class="check-box"></span><span><strong>抽查至少 2 条引用</strong><small>核对真实性、权威性、支持关系和时间。</small></span></label>
+          <label><input type="checkbox" data-check="delivery-5"><span class="check-box"></span><span><strong>补齐空白维度</strong><small>根据缺失内容继续追问，不带着明显空洞提交。</small></span></label>
+          <label><input type="checkbox" data-check="delivery-6"><span class="check-box"></span><span><strong>存入 Obsidian</strong><small>加上标题、日期、来源和主题标签。</small></span></label>
+          <label><input type="checkbox" data-check="delivery-7"><span class="check-box"></span><span><strong>完成网页或仓库作品</strong><small>无敏感信息，移动端也能正常阅读。</small></span></label>
+          <label><input type="checkbox" data-check="delivery-8"><span class="check-box"></span><span><strong>公开链接自测</strong><small>用无痕窗口打开，再发给一位同学试看。</small></span></label>
+        </div>
+
+        <aside class="score-card">
+          <p class="mini-label">COURSE CHECK</p>
+          <h3>考核结构</h3>
+          <div class="score-ring" id="scoreRing">
+            <div><strong id="scoreValue">0%</strong><span>清单完成度</span></div>
+          </div>
+          <div class="score-row"><span>平时成绩</span><strong>60%</strong></div>
+          <p>共 6 次 AI 实践作品，每次 10%；采用至少 3 人量表式同伴互评并取平均，同时设置互评质量控制和教师抽查校准。</p>
+          <div class="score-row"><span>考试成绩</span><strong>40%</strong></div>
+          <p>AI 场景综合考试，以客观情境题为主，考查“遇到什么场景、用什么方法、如何验证”。</p>
+          <div class="peer-note">
+            <span>互评也是学习</span>
+            <p>观察同学如何处理同样的问题，往往比只看自己的答案更有启发。</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="takeaway">
+        <p class="section-index">ONE SENTENCE</p>
+        <blockquote>“AI 时代的关键竞争力，不是最快拿到一个答案，而是能提出清楚的问题、验证可信的证据，并把结果变成可复用的知识资产。”</blockquote>
+        <div class="takeaway-actions">
+          <a class="button button-primary" href="#top">回到顶部 ↑</a>
+          <button class="button button-ghost" type="button" id="resetChecklist">重置清单</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <div>
+      <a class="brand" href="#top"><span class="brand-mark">AI</span><span>知识获取与管理</span></a>
+      <p>课堂笔记网页版 · 整理于 2026.12</p>
+    </div>
+    <div class="footer-sources">
+      <strong>官方资料</strong>
+      <a href="https://api-docs.deepseek.com/zh-cn/quick_start/agent_integrations/codex/" target="_blank" rel="noreferrer">DeepSeek 接入 Codex</a>
+      <a href="https://developers.openai.com/codex/config-file/config-reference" target="_blank" rel="noreferrer">Codex 配置参考</a>
+      <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noreferrer">GitHub 创建仓库</a>
+      <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noreferrer">GitHub Pages 发布</a>
+    </div>
+    <p class="footer-caveat">工具界面与配置字段可能随版本更新，实际操作以官方文档和你安装的版本为准。</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+  <script src="script.js"></script>
+</body>
+</html>
